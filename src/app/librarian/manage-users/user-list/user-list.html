@@ -1,0 +1,44 @@
+<table class="user-table" *ngIf="users$ | async as users">
+  <thead>
+    <tr>
+      <th>Username</th>
+      <th>Full Name</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Manage</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (user of users; track user.id) {
+      <tr [class.inactive]="!user.isActive">
+        <td>{{ user.username }}</td>
+        <td>{{ user.fullName }}</td>
+        <td>{{ user.role | titlecase }}</td>
+        <td>
+          <span
+            class="status-badge"
+            [class.active]="user.isActive"
+            [class.inactive]="!user.isActive">
+            {{ user.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <button
+            *ngIf="user.isActive"
+            class="danger-btn"
+            (click)="deactivateUser(user)">
+            Deactivate
+          </button>
+
+          <button
+            *ngIf="!user.isActive"
+            class="success-btn"
+            (click)="activateUser(user)">
+            Activate
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

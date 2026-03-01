@@ -1,0 +1,84 @@
+:host {
+  --primary-brown: #5d4037;
+  --accent-brown: #8d6e63;
+  --bg-beige: #fdfaf5;
+  --white: #ffffff;
+}
+
+/* Full screen backdrop */
+.loader-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Center container */
+.loader-container {
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Spinner */
+.spinner {
+  width: 70px;
+  height: 70px;
+  border: 6px solid rgba(93, 64, 55, 0.15);
+  border-top-color: var(--primary-brown);
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  animation: spin 1s linear infinite;
+}
+
+/* Title animation */
+.loader-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--primary-brown);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  animation: slideUp 1s ease;
+}
+
+/* Subtitle */
+.loader-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--accent-brown);
+}
+
+/* Dots animation */
+.dot {
+  animation: blink 1.5s infinite both;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Animations */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}

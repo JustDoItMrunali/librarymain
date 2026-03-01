@@ -1,0 +1,78 @@
+
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a routerLink="/books" class="brand">Librarian Portal</a>
+        </div>
+
+        <div class="nav-center">
+          <a *appRole="'librarian'" routerLink="/librarian/admin-dashboard">
+        Home
+      </a>
+            <a routerLink="/books" routerLinkActive="active">View Books</a>
+          <a routerLink="/auth/profile">Edit Profile</a>
+
+            @if (currentUser$ | async; as user) {
+            @if (user.role === 'librarian') {
+            <a routerLink="/librarian/add-book">Add Books</a>
+            <a routerLink="/librarian/view-issued">View Issued</a>
+            <a routerLink="/librarian/manage-users">View Users</a>
+            } @else {
+            <a routerLink="/view-issued">My Issued Books</a>
+            }
+            }
+        </div>
+
+        <div class="nav-right">
+            @if (currentUser$ | async; as user) {
+            <div class="user-info">
+                <span>Welcome, <strong>{{ user.fullName }}</strong></span>
+            </div>
+            <button class="login-btn" (click)="onLogout()">Logout</button>
+            } @else {
+            <button class="login-btn" routerLink="/auth/login">Login</button>
+            }
+        </div>
+    </div>
+</nav>
+
+<!-- <nav class="navbar">
+  <div class="nav-container">
+
+    <div class="nav-left">
+      <a routerLink="/books" class="brand">Librarian Portal</a>
+    </div>
+
+    <div class="nav-center">
+          <a *appRole="'librarian'" routerLink="/librarian/admin-dashboard">
+        Home
+      </a>
+      <a routerLink="/books" routerLinkActive="active">View Books</a>
+ 
+      <a *appRole="'librarian'" routerLink="/librarian/add-book">
+        Add Books
+      </a>
+
+      <a *appRole="'librarian'" routerLink="/librarian/view-issued">
+        View Issued
+      </a>
+
+      <a *appRole="'user'" routerLink="/view-issued">
+        My Issued Books
+      </a>
+    </div>
+
+    <div class="nav-right">
+      @if (currentUser$ | async; as user) {
+        <div class="user-info">
+          <span>Welcome, <strong>{{ user.username }}</strong></span>
+        </div>
+        <button class="login-btn" (click)="onLogout()">Logout</button>
+      } @else {
+        <button class="login-btn" routerLink="/auth/login">Login</button>
+      }
+    </div>
+
+  </div>
+</nav> -->
