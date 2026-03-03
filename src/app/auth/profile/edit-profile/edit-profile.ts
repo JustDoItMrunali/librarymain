@@ -2,7 +2,9 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../auth-service';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+import { FineService } from '../../../my-books/fine';
+import { FinesResponse } from '../../../models/fine.model';
 
 @Component({
   selector: 'app-edit-profile',
@@ -14,10 +16,10 @@ import { Observable } from 'rxjs';
 export class EditProfile {
 
   private authService = inject(AuthService);
-
   profile$!: Observable<any>;
-
   isEditMode = false;
+  private fineService = inject(FineService);
+fines$!: Observable<FinesResponse>;
 
   editModel = {
     fullName: '',
@@ -32,8 +34,13 @@ export class EditProfile {
   }
 
   loadProfile(): void {
-    this.profile$ = this.authService.getProfile();
-  }
+this.profile$ = this.authService.getProfile().pipe(
+  tap(profile => {
+    if (profile?.id) {
+      this.fines$ = this.fineService.getUserFines(profile.id);
+    }
+  })
+);  }
 
   enableEdit(profile: any): void {
     this.editModel = {

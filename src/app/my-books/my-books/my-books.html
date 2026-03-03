@@ -1,162 +1,117 @@
-<!-- 
+<div class="page-container">
+  <div class="content-wrapper">
 
-<div class="container">
-    <h2 class="library-title">My Issued Books</h2>
+    @if (fineData) {
+      <div class="fine-summary-banner">
+        <div class="summary-item">
+          <span class="summary-label">Total Balance</span>
+          <span class="summary-value">${{ fineData.unpaidFines }}</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Unpaid Fines</span>
+          <span class="summary-value">{{ fineData.unpaidIssuesCount }} Items</span>
+        </div>
+      </div>
+    }
 
     <div class="card-grid">
-        @for (item of issuedBooks$ | async; track item.id) {
-        <div class="book-card">
-            <div class="card-inner">
-                <span [class]="'badge ' + getStatus(item)">{{ item.status }}</span>
 
-                <h3 class="book-title">{{ item.book?.title }}</h3>
+      @for (item of (issuedBooks$ | async); track item.id) {
 
-                <div class="info-group">
-                    <p class="body-text"><strong>Borrowed:</strong> {{ item.issueDate | date:'mediumDate' }}</p>
-                    <p class="body-text" [class.due-date]="getStatus(item) === 'error-badge'">
-                        <strong>Due:</strong> {{ item.dueDate | date:'mediumDate' }}
-                    </p>
+        <div class="book-card"
+             [class.returned]="item.status === 'returned'"
+             [appHighlight]="'rgba(93, 64, 55, 0.08)'">
 
-                    @if (getFineForIssue(item.id) > 0) {
-                    <div class="fine-display">
-                        <p class="body-text fine-text">
-                            <strong>Fine:</strong> ${{ getFineForIssue(item.id) }}
-                        </p>
-                        <span class="status-text">{{ isFinePaid(item.id) ? '(Paid)' : '(Unpaid)' }}</span>
-                    </div>
-                    }
+          <div class="card-inner">
+
+            <div class="card-top-meta">
+
+              <span class="badge" [ngClass]="getStatus(item)">
+                {{ item.status | titlecase }}
+              </span>
+
+              <!-- ✅ Remaining only if NOT returned -->
+              @if (item.status !== 'returned') {
+                <div class="remaining-days-box">
+                  <span class="rem-label">Remaining</span>
+                  <span class="rem-value">
+                    {{ item.dueDate | daysUntil }}
+                  </span>
                 </div>
+              }
 
-                <div class="button-container">
-                    @if (getFineForIssue(item.id) > 0 && !isFinePaid(item.id)) {
-                    <button class="pay-btn" (click)="onPayFine(item.id)">Pay Fine</button>
-                    }
-
-                    <button class="renew-btn" [disabled]="getStatus(item) === 'error-badge'" (click)="onRenew(item.id)">
-                        Renew Book
-                    </button>
-
-                    <button class="detail-btn green" (click)="onReturn(item.id)">
-                        Return Book
-                    </button>
-                </div>
             </div>
-        </div>
-        } @empty {
-        <div class="empty-state">
-            <p class="body-text">You haven't issued any books yet.</p>
-        </div>
-        }
-    </div>
-</div> -->
-<div class="container">
-  <h2 class="library-title">My Records</h2>
 
-  <!-- Librarian-only action -->
-  <div *appRole="'librarian'" class="admin-actions">
-    <button class="detail-btn">
-      Download All Fine Reports
-    </button>
-  </div>
+            <h3 class="book-title">
+              {{ item.book?.title }}
+            </h3>
 
-  <div class="card-grid">
+            <div class="info-group">
 
-    @for (item of (issuedBooks$ | async); track item.id) {
-
-      <div class="book-card" [appHighlight]="'rgba(93, 64, 55, 0.15)'">
-        <div class="card-inner">
-
-          <!-- Status badge -->
-          <span
-            class="badge"
-            [ngClass]="{
-              'success-badge': getStatus(item) === 'success-badge',
-              'error-badge': getStatus(item) === 'error-badge',
-              'warning-badge': getStatus(item) === 'warning-badge'
-            }"
-          >
-            {{ item.status }}
-          </span>
-
-          <!-- Book title -->
-          <h3 class="book-title">
-            {{ item.book?.title }}
-          </h3>
-
-          <!-- Issue info -->
-          <div class="info-group">
-            <p class="body-text">
-              <strong>Borrowed:</strong>
-              {{ item.issueDate | date:'mediumDate' }}
-            </p>
-
-            <p
-              class="body-text"
-              [class.due-date]="getStatus(item) === 'error-badge'"
-            >
-              <strong>Due:</strong>
-              {{ item.dueDate | date:'mediumDate' }}
-            </p>
-
-            <!-- Fine display -->
-            @if (getFineForIssue(item.id) > 0) {
-              <div class="fine-display">
-                <p class="body-text fine-text">
-                  <strong>Fine:</strong>
-                  ${{ getFineForIssue(item.id) }}
+              <div class="info-row">
+                <p><strong>Borrowed:</strong> {{ item.issueDate | date:'shortDate' }}</p>
+                <p [class.overdue-text]="item.status === 'overdue'">
+                  <strong>Due:</strong> {{ item.dueDate | date:'shortDate' }}
                 </p>
-                <span class="status-text">
-                  {{ isFinePaid(item.id) ? '(Paid)' : '(Unpaid)' }}
+              </div>
+
+              <div class="renewal-info-mini">
+                <span>Renewals:</span>
+                <strong>{{ item.renewalCount }} / {{ item.maxRenewals }}</strong>
+              </div>
+
+            </div>
+
+            @if (item.fineAmount > 0) {
+              <div class="fine-mini-box" [class.is-paid]="item.finePaid">
+                <span class="fine-price">${{ item.fineAmount }}</span>
+                <span class="fine-status">
+                  {{ item.finePaid ? 'Paid' : 'Unpaid' }}
                 </span>
               </div>
             }
-          </div>
 
-          <!-- Action buttons -->
-          <div class="button-container">
+            <div class="button-group">
 
-            <!-- Pay Fine -->
-            @if (getFineForIssue(item.id) > 0 && !isFinePaid(item.id)) {
-              <button
-                class="pay-btn"
-                (click)="onPayFine(item.id)"
-              >
-                Pay Fine
-              </button>
-            }
+              @if (item.status !== 'returned') {
+                <button
+                  class="btn-action renew"
+                  [disabled]="item.status === 'overdue' || item.renewalCount >= item.maxRenewals"
+                  (click)="onRenew(item.id)">
+                  Renew
+                </button>
 
-            <!-- Renew -->
-            @if (item.status !== 'returned') {
-              <button
-                class="renew-btn"
-                [disabled]="getStatus(item) === 'error-badge'"
-                (click)="onRenew(item.id)"
-              >
-                Renew Book
-              </button>
-            }
+                <button
+                  class="btn-action return"
+                  (click)="onReturn(item.id)">
+                  Return
+                </button>
+              }
 
-            <!-- Return -->
-            <button
-              class="detail-btn green"
-              (click)="onReturn(item.id)"
-            >
-              Return Book
-            </button>
+              @else if (item.fineAmount > 0 && !item.finePaid) {
+                <button
+                  class="pay-btn"
+                  (click)="onPayFine(item.id)">
+                  Pay Fine
+                </button>
+              }
+
+            </div>
 
           </div>
         </div>
-      </div>
 
-    } @empty {
+      }
 
-      <div class="empty-state">
-        <p class="body-text">
-          No active records found.
-        </p>
-      </div>
-
-    }
-
+    </div>
+    @if (showDialog) {
+  <app-confirm-dialog
+    [message]="dialogMessage"
+    [mode]="dialogMode"
+    (confirmed)="onDialogConfirm()"
+    (cancelled)="onDialogCancel()">
+  </app-confirm-dialog>
+}
   </div>
 </div>

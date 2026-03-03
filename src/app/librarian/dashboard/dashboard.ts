@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import { StatsService } from '../stats/stats-service';
 import { OverdueReports } from '../../models/stats.model';
 import { LoadingSpinner } from '../../shared/loading-spinner/loading-spinner';
+import { RouterOutlet } from '@angular/router';
 
 /* =======================
    DASHBOARD VIEW MODEL

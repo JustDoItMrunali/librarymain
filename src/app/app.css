@@ -1,0 +1,30 @@
+:host {
+  --sidebar-width: 280px;
+  --navbar-height: 85px; 
+  --beige-bg: #fdfaf5;
+}
+
+.layout {
+  display: flex;
+  position: fixed; /* Keep the shell locked */
+  top: var(--navbar-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--navbar-height));
+  overflow: hidden; /* Prevents the whole screen from moving */
+}
+
+.content-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  background-color: var(--beige-bg);
+  padding: 3rem;
+  height: 100%; 
+  
+  /* 🔥 FIX: Allow vertical scrolling only in this area */
+  overflow-y: auto; 
+  overflow-x: hidden;
+  
+  box-sizing: border-box;
+  scroll-behavior: smooth; /* Modern touch for better UX */
+}

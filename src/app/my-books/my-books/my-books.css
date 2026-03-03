@@ -1,222 +1,281 @@
 :host {
-    --primary-brown: #5d4037;
-    --accent-brown: #8d6e63;
-    --bg-beige: #fdfaf5;
-    --white: #ffffff;
-    --success-green: #2e7d32;
-    --error-red: #c62828;
+  --primary-brown: #3e2723;
+  --accent-brown: #8d6e63;
+  --bg-beige: #fdfaf5;
+  --white: #ffffff;
+  --success-green: #2e7d32;
+  --error-red: #c62828;
+  --warning-orange: #ef6c00;
 }
 
-.container {
-    padding: 50px 20px;
-    background-color: var(--bg-beige);
-    min-height: 100vh;
+/* PAGE LAYOUT */
+.page-container {
+  background: var(--bg-beige);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+  display: flex;
+  justify-content: center;
 }
 
-.library-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--primary-brown);
-    text-align: center;
-    margin-bottom: 50px;
-    letter-spacing: 2px;
+.content-wrapper {
+  width: 100%;
+  max-width: 1300px;
 }
 
+/* =========================
+   SUMMARY BANNER
+========================= */
+.fine-summary-banner {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 25px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  box-shadow: 0 8px 24px rgba(62, 39, 35, 0.08);
+  margin-bottom: 50px;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--accent-brown);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.summary-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-brown);
+}
+
+.summary-divider {
+  width: 1px;
+  height: 45px;
+  background: #e0d6cf;
+}
+
+/* =========================
+   GRID
+========================= */
 .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 35px;
 }
 
-/* --- The Moving Border Container --- */
+/* =========================
+   CARD
+========================= */
 .book-card {
-    position: relative;
-    background: #e0d7d5;
-    /* Fallback border color */
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 3px;
-    /* This is the thickness of your moving line */
-    transition: transform 0.3s ease;
-    display: flex;
-}
-
-.book-card::before {
-    content: '';
-    position: absolute;
-    width: 150%;
-    height: 150%;
-    background: conic-gradient(from 0deg,
-            transparent 0%,
-            transparent 70%,
-            var(--primary-brown) 100%);
-    top: -25%;
-    left: -25%;
-    animation: borderRotate 4s linear infinite;
-}
-
-@keyframes borderRotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(62, 39, 35, 0.08);
+  transition: 0.3s ease;
+  display: flex;
 }
 
 .book-card:hover {
-    transform: translateY(-8px);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(62, 39, 35, 0.15);
 }
 
-/* --- Content Area --- */
 .card-inner {
-    position: relative;
-    z-index: 2;
-    background: var(--white);
-    width: 100%;
-    padding: 25px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
-.book-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--primary-brown);
-    margin: 15px 0;
-    font-size: 1.4rem;
+/* =========================
+   TOP META
+========================= */
+.card-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
 }
 
-.info-group {
-    flex-grow: 1;
-    margin-bottom: 20px;
-}
-
-.body-text {
-    font-family: 'Poppins', sans-serif;
-    color: var(--accent-brown);
-    font-size: 0.9rem;
-    margin: 8px 0;
-}
-
-.due-date {
-    color: var(--error-red) !important;
-    font-weight: 700;
-}
-
-/* --- Badges --- */
+/* BADGE */
 .badge {
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    display: inline-block;
-    margin: 0 auto;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .success-badge {
-    background: #e8f5e9;
-    color: var(--success-green);
-    border: 1px solid var(--success-green);
+  background: #e8f5e9;
+  color: var(--success-green);
 }
 
 .error-badge {
-    background: #ffebee;
-    color: var(--error-red);
-    border: 1px solid var(--error-red);
+  background: #ffebee;
+  color: var(--error-red);
 }
 
 .warning-badge {
-    background: #fff3e0;
-    color: #ef6c00;
-    border: 1px solid #ef6c00;
+  background: #fff3e0;
+  color: var(--warning-orange);
 }
 
-/* --- Buttons --- */
-.button-container {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+/* REMAINING DAYS BOX */
+.remaining-days-box {
+  text-align: right;
 }
 
-button {
-    padding: 12px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.3s;
+.rem-label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--accent-brown);
 }
 
-.renew-btn {
-    background: var(--success-green);
-    color: white;
-    border: none;
+.rem-value {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary-brown);
 }
 
-.renew-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
+/* =========================
+   TITLE
+========================= */
+.book-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--primary-brown);
+  line-height: 1.4;
 }
 
-.detail-btn.green {
-    background: var(--white);
-    color: var(--primary-brown);
-    border: 2px solid var(--primary-brown);
+/* =========================
+   INFO SECTION
+========================= */
+.info-group {
+  margin-bottom: 18px;
 }
 
-.detail-btn.green:hover {
-    background: var(--primary-brown);
-    color: white;
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
 }
 
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 50px;
+.info-row p {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* Existing styles... (keep your card and borderRotate styles) */
-
-.fine-display {
-    margin-top: 10px;
-    padding: 8px;
-    background-color: #fff8f8;
-    border-radius: 6px;
-    border: 1px solid #ffcdd2;
+.overdue-text {
+  color: var(--error-red);
+  font-weight: 600;
 }
 
-.fine-text {
-    color: var(--error-red) !important;
-    font-weight: 700;
-    margin: 0 !important;
+/* =========================
+   RENEWAL SECTION FIX
+========================= */
+
+.renewal-info-mini {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #f9f6f3;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  color: #5d4037;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.status-text {
-    font-size: 0.7rem;
-    color: var(--accent-brown);
-    text-transform: uppercase;
+.renewal-info-mini span {
+  font-weight: 500;
+  opacity: 0.8;
 }
 
+.renewal-info-mini strong {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   BUTTON SECTION (BIGGER + CLEAN)
+========================= */
+
+.button-group {
+  margin-top: 22px;
+  display: flex;
+  gap: 14px;
+}
+
+/* Base button style */
+.btn-action,
 .pay-btn {
-    background-color: var(--primary-brown);
-    color: white;
-    border: none;
-    margin-bottom: 5px;
+  flex: 1;
+  height: 48px;              /* ✅ Bigger height */
+  border-radius: 10px;
+  font-size: 0.9rem;         /* Slightly larger text */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Renew button - green */
+.btn-action.renew {
+  background: #2e7d32;
+  color: white;
+}
+
+.btn-action.renew:hover {
+  background: #1b5e20;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(46, 125, 50, 0.25);
+}
+
+/* Return button - red */
+.btn-action.return {
+  background: #c62828;
+  color: white;
+}
+
+.btn-action.return:hover {
+  background: #8e0000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(198, 40, 40, 0.25);
+}
+
+/* Pay button */
+.pay-btn {
+  width: 100%;
+  background: #c62828;
+  color: white;
 }
 
 .pay-btn:hover {
-    background-color: #3e2723;
+  background: #8e0000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(198, 40, 40, 0.25);
 }
 
-.due-date {
-    color: var(--error-red) !important;
-    font-weight: 700;
+/* Disabled state */
+button:disabled {
+  background: #d7ccc8 !important;
+  color: #8d6e63 !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
 }

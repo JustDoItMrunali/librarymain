@@ -1,10 +1,46 @@
-<div class="modal-overlay">
-    <div class="modal-content">
-        <h3 class="modal-title">Confirm Action</h3>
-        <p class="modal-message">{{ message }}</p>
+<div class="dialog-overlay">
+  <div class="dialog-box" [ngClass]="mode">
 
-        <div class="modal-actions">
-            <button class="cancel-btn" (click)="onCancel()">Cancel</button>
-            <button class="confirm-btn" (click)="onConfirm()">Confirm</button>
+    <!-- CLOSE BUTTON -->
+    <button class="dialog-close" (click)="onCancel()">×</button>
+
+    <!-- ICON AREA -->
+    <div class="dialog-icon">
+
+      @if (mode === 'success') {
+        <div class="success-icon">
+          <div class="checkmark"></div>
         </div>
+      }
+
+      @if (mode === 'error') {
+        <div class="error-icon">
+          ✕
+        </div>
+      }
+
+      @if (mode === 'loading') {
+        <div class="loading-spinner"></div>
+      }
+
     </div>
+
+    <!-- MESSAGE -->
+    <p class="dialog-message">{{ message }}</p>
+
+    <!-- ACTIONS -->
+    <div class="dialog-actions">
+
+      @if (mode === 'confirm') {
+        <button class="btn-confirm" (click)="onConfirm()">Yes</button>
+        <button class="btn-cancel" (click)="onCancel()">Cancel</button>
+      }
+
+      @else if (mode === 'error') {
+        <button class="btn-confirm" (click)="onConfirm()">OK</button>
+      }
+
+    </div>
+
+  </div>
+</div>

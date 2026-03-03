@@ -188,29 +188,51 @@
   </main>
 </div> -->
 
-<div class="admin-layout">
-  <aside class="sidebar">
+<div class="admin-container">
 
-    <nav class="admin-nav">
-      <button (click)="active='books'" [class.active]="active==='books'">📚 Books</button>
-      <button (click)="active='users'" [class.active]="active==='users'">👤 Users</button>
-      <button (click)="active='issues'" [class.active]="active==='issues'">🔄 Issues</button>
-      <button (click)="active='fines'" [class.active]="active==='fines'">💰 Fines</button>
+  <h2 class="dashboard-title">📊 Admin Statistics Dashboard</h2>
 
-      <hr />
+  <!-- TOP SUMMARY CARDS -->
+  @if (stats$ | async; as stats) {
 
-      <button (click)="active='overdue'" [class.active]="active==='overdue'">⏰ Overdue</button>
-      <button (click)="active='popular'" [class.active]="active==='popular'">⭐ Popular</button>
-    </nav>
-  </aside>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>Total Books</h4>
+        <span>{{stats.totalBooks}}</span>
+      </div>
 
-  <main class="content">
-    @if (stats$ | async; as stats) {
+      <div class="summary-card">
+        <h4>Total Users</h4>
+        <span>{{stats.totalUsers}}</span>
+      </div>
 
+      <div class="summary-card">
+        <h4>Active Issues</h4>
+        <span>{{stats.activeIssues}}</span>
+      </div>
+
+      <div class="summary-card highlight">
+        <h4>Total Unpaid Fines</h4>
+        <span>{{stats.totalUnpaidFines | currency:'INR'}}</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="dashboard-tabs">
+      <button (click)="active='books'" [class.active]="active==='books'">Books</button>
+      <button (click)="active='users'" [class.active]="active==='users'">Users</button>
+      <button (click)="active='issues'" [class.active]="active==='issues'">Issues</button>
+      <button (click)="active='fines'" [class.active]="active==='fines'">Fines</button>
+      <button (click)="active='overdue'" [class.active]="active==='overdue'">Overdue</button>
+      <button (click)="active='popular'" [class.active]="active==='popular'">Popular</button>
+    </div>
+
+    <!-- SECTION CONTENT -->
+    <div class="dashboard-section">
+
+      <!-- BOOKS -->
       @if (active === 'books') {
-        <h3>Books Overview</h3>
         <div class="stats-grid">
-          <div class="stat-card">Total Books <span>{{stats.totalBooks}}</span></div>
           <div class="stat-card">Unique Titles <span>{{stats.uniqueTitles}}</span></div>
           <div class="stat-card">Available Books <span>{{stats.availableBooks}}</span></div>
           <div class="stat-card">Issued Books <span>{{stats.issuedBooks}}</span></div>
@@ -218,57 +240,61 @@
         </div>
       }
 
+      <!-- USERS -->
       @if (active === 'users') {
-        <h3>User Overview</h3>
         <div class="stats-grid">
-          <div class="stat-card">Total Users <span>{{stats.totalUsers}}</span></div>
           <div class="stat-card">Active Users <span>{{stats.activeUsers}}</span></div>
           <div class="stat-card">Inactive Users <span>{{stats.inactiveUsers}}</span></div>
           <div class="stat-card">Users With Books <span>{{stats.usersWithBooks}}</span></div>
         </div>
       }
 
+      <!-- ISSUES -->
       @if (active === 'issues') {
-        <h3>Issue Overview</h3>
         <div class="stats-grid">
           <div class="stat-card">Total Issued <span>{{stats.totalIssued}}</span></div>
-          <div class="stat-card">Active Issues <span>{{stats.activeIssues}}</span></div>
           <div class="stat-card">Returned Issues <span>{{stats.returnedIssues}}</span></div>
           <div class="stat-card">Overdue Issues <span>{{stats.overdueIssues}}</span></div>
           <div class="stat-card">Overdue Rate <span>{{stats.overdueRate}}%</span></div>
         </div>
       }
 
+      <!-- FINES -->
       @if (active === 'fines') {
-        <h3>Fines Overview</h3>
         <div class="stats-grid">
           <div class="stat-card">Paid Fines <span>{{stats.totalPaidFines | currency:'INR'}}</span></div>
-          <div class="stat-card">Unpaid Fines <span>{{stats.totalUnpaidFines | currency:'INR'}}</span></div>
           <div class="stat-card">Users With Fines <span>{{stats.usersWithFines}}</span></div>
         </div>
       }
 
+      <!-- OVERDUE TABLE -->
       @if (active === 'overdue') {
-        <h3>Overdue Reports</h3>
-        <table>
-          <thead>
-            <tr><th>User</th><th>Book</th><th>Due</th><th>Fine</th></tr>
-          </thead>
-          <tbody>
-            @for (item of overdue$ | async; track item.issueId) {
+        <div class="table-wrapper">
+          <table>
+            <thead>
               <tr>
-                <td>{{item.user.username}}</td>
-                <td>{{item.book.title}}</td>
-                <td>{{item.dueDate | date}}</td>
-                <td>{{item.fineAmount | currency:'INR'}}</td>
+                <th>User</th>
+                <th>Book</th>
+                <th>Due Date</th>
+                <th>Fine</th>
               </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (item of overdue$ | async; track item.issueId) {
+                <tr>
+                  <td>{{item.user.username}}</td>
+                  <td>{{item.book.title}}</td>
+                  <td>{{item.dueDate | date}}</td>
+                  <td>{{item.fineAmount | currency:'INR'}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
 
+      <!-- POPULAR -->
       @if (active === 'popular') {
-        <h3>Popular Books</h3>
         <div class="stats-grid">
           @for (book of popularLogic$ | async; track book.title) {
             <div class="stat-card">{{book.title}} <span>{{book.issueCount}}</span></div>
@@ -276,8 +302,10 @@
         </div>
       }
 
-    } @else {
-      <app-loading-spinner title="Loading Dashboard..." />
-    }
-  </main>
+    </div>
+
+  } @else {
+    <app-loading-spinner title="Loading Dashboard..." />
+  }
+
 </div>

@@ -1,3 +1,5 @@
+<!-- 
+
 <link
   href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
   rel="stylesheet"
@@ -10,72 +12,173 @@
       <h2>User Profile</h2>
     </div>
 
-    <!-- READ MODE -->
-    <ng-container *ngIf="profile$ | async as profile">
-
-      <div *ngIf="!isEditMode" class="compact-form">
-
-        <div class="row">
-          <div class="field">
-            <label>Full Name</label>
-            <input type="text" [value]="profile.fullName" disabled>
+    @if (profile$ | async; as profile) {
+      
+      @if (fines$ | async; as fines) {
+        <div class="fine-summary-card">
+          <div class="fine-header">
+            <span>Outstanding Fines</span>
+            <span class="fine-amount" [class.overdue]="fines.unpaidFines > 0">
+              {{ fines.unpaidFines | currency }}
+            </span>
           </div>
-          <div class="field">
-            <label>Email</label>
-            <input type="text" [value]="profile.email" disabled>
-          </div>
+          <p class="fine-info">Unpaid Items: {{ fines.unpaidIssuesCount }}</p>
         </div>
+      }
 
-        <div class="row">
-          <div class="field">
-            <label>Phone Number</label>
-            <input type="text" [value]="profile.phone || ''" disabled>
+      @if (!isEditMode) {
+        <div class="compact-form">
+          <div class="row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" [value]="profile.fullName" disabled>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="text" [value]="profile.email" disabled>
+            </div>
           </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="text" [value]="profile.phone || ''" disabled>
+            </div>
+          </div>
+
+          <button class="submit-btn" (click)="enableEdit(profile)">
+            Edit Profile
+          </button>
         </div>
-
-        <button class="submit-btn" (click)="enableEdit(profile)">
-          Edit Profile
-        </button>
-      </div>
-
-      <!-- EDIT MODE -->
-      <form *ngIf="isEditMode" class="compact-form">
-
-        <div class="row">
-          <div class="field">
-            <label>Full Name</label>
-            <input type="text" [(ngModel)]="editModel.fullName" name="fullName">
+      } @else {
+        <form class="compact-form">
+          <div class="row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" [(ngModel)]="editModel.fullName" name="fullName">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="text" [(ngModel)]="editModel.email" name="email">
+            </div>
           </div>
-          <div class="field">
-            <label>Email</label>
-            <input type="text" [(ngModel)]="editModel.email" name="email">
+
+          <div class="row">
+            <div class="field">
+              <label>Password</label>
+              <input type="password" [(ngModel)]="editModel.password" name="password">
+            </div>
+            <div class="field">
+              <label>Confirm Password</label>
+              <input type="password" [(ngModel)]="editModel.confirmPassword" name="confirmPassword">
+            </div>
           </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="text" [(ngModel)]="editModel.phone" name="phone">
+            </div>
+          </div>
+
+          <button type="button" class="submit-btn" (click)="saveProfile()">
+            Save Changes
+          </button>
+        </form>
+      }
+    }
+  </div>
+</div> -->
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+  rel="stylesheet"
+/>
+
+<div class="page-center-container"> <div class="themed-card"> <div class="form-header">
+      <h2>User Profile</h2>
+    </div>
+
+    @if (profile$ | async; as profile) {
+      
+      @if (fines$ | async; as fines) {
+        <div class="fine-summary-card">
+          <div class="fine-header">
+            <span>Outstanding Fines</span>
+            <span class="fine-amount" [class.overdue]="fines.unpaidFines > 0">
+              {{ fines.unpaidFines | currency }} </span>
+          </div>
+          <p class="fine-info">Unpaid Items: {{ fines.unpaidIssuesCount }}</p>
         </div>
+      }
 
-        <div class="row">
-          <div class="field">
-            <label>Password</label>
-            <input type="password" [(ngModel)]="editModel.password" name="password">
+      @if (!isEditMode) {
+        <div class="compact-form">
+          <div class="row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" [value]="profile.fullName" disabled>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="text" [value]="profile.email" disabled>
+            </div>
           </div>
-          <div class="field">
-            <label>Confirm Password</label>
-            <input type="password" [(ngModel)]="editModel.confirmPassword" name="confirmPassword">
+
+          <div class="row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="text" [value]="profile.phone || ''" disabled>
+            </div>
           </div>
+
+          <button class="submit-btn" (click)="enableEdit(profile)">
+            Edit Profile
+          </button>
         </div>
-
-        <div class="row">
-          <div class="field">
-            <label>Phone Number</label>
-            <input type="text" [(ngModel)]="editModel.phone" name="phone">
+      } 
+      
+      @else {
+        <form class="compact-form">
+          <div class="row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" [(ngModel)]="editModel.fullName" name="fullName">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="text" [(ngModel)]="editModel.email" name="email">
+            </div>
           </div>
-        </div>
 
-        <button type="button" class="submit-btn" (click)="saveProfile()">
-          Save Changes
-        </button>
-      </form>
+          <div class="row">
+            <div class="field">
+              <label>Password</label>
+              <input type="password" [(ngModel)]="editModel.password" name="password">
+            </div>
+            <div class="field">
+              <label>Confirm Password</label>
+              <input type="password" [(ngModel)]="editModel.confirmPassword" name="confirmPassword">
+            </div>
+          </div>
 
-    </ng-container>
+          <div class="row">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="text" [(ngModel)]="editModel.phone" name="phone">
+            </div>
+          </div>
 
+          <div class="button-group">
+            <button type="button" class="submit-btn" (click)="saveProfile()">
+              Save Changes
+            </button>
+            <button type="button" class="cancel-link" (click)="isEditMode = false">
+              Cancel
+            </button>
+          </div>
+        </form>
+      }
+    }
   </div>
 </div>

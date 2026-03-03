@@ -1,175 +1,158 @@
 :host {
-  --primary-brown: #5d4037;
+  --primary-brown: #3e2723;
+  --dark-brown: #4d312c;
   --accent-brown: #8d6e63;
   --bg-beige: #fdfaf5;
   --white: #ffffff;
 }
 
-/* =========================
-   Layout
-========================= */
-
-.card-grid {
-  padding: 20px;
-  background-color: var(--bg-beige);
-}
-
-.book-card {
-  position: relative;
-  z-index: 1;
-  background: var(--white);
-  border-radius: 12px;
-  overflow: hidden;
-  padding: 3px;
-  box-shadow: 0 15px 35px rgba(93, 64, 55, 0.1);
-  transition: transform 0.3s ease;
-  min-height: 500px;
-  width: 100%;
+/* Page Layout */
+.page-container {
+  position: fixed;
+  top: 60px;
+  left: 280px;
+  right: 0;
+  bottom: 0;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-beige);
+  overflow: hidden;
 }
 
-.book-card:hover {
-  transform: translateY(-10px);
+/* Card */
+.book-card-animated {
+  position: relative;
+  width: 95%;
+  max-width: 900px;
+  min-height: 540px; /* flexible instead of fixed */
+  background: var(--white);
+  border-radius: 15px;
+  padding: 3px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(62, 39, 35, 0.15);
 }
 
-/* =========================
-   Animated Border (FIXED)
-========================= */
-
-.book-card::before {
+/* Animated Border */
+.book-card-animated::before {
   content: '';
   position: absolute;
-  width: 250%;
-  height: 250%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0% 70%,
-    var(--primary-brown) 100%
-  );
-  top: -75%;
-  left: -75%;
-  animation: borderRotate 4s linear infinite;
-  pointer-events: none;   /* ⭐ CRITICAL FIX */
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 70%, var(--primary-brown) 100%);
+  animation: rotate 6s linear infinite;
 }
 
-@keyframes borderRotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* =========================
-   Card Inner Content
-========================= */
-
+/* Inner Card */
 .card-inner {
   position: relative;
   z-index: 2;
   background: var(--white);
-  width: 100%;
-  padding: 40px 30px;
-  border-radius: 10px;
+  height: 100%;
+  border-radius: 13px;
+  padding: 40px 50px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
 }
 
-/* =========================
-   Typography
-========================= */
+/* Header (Centered Properly) */
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
+/* Category Badge */
+.category-badge {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  background: var(--bg-beige);
+  color: var(--accent-brown);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+/* Title */
 .book-title {
   font-family: 'Playfair Display', serif;
   color: var(--primary-brown);
-  font-size: 1.6rem;
-  margin: 10px 0;
+  font-size: 2.2rem;
+  margin: 0;
 }
 
-.category-badge {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  background: var(--bg-beige);
-  color: var(--accent-brown);
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-weight: 600;
-  margin-bottom: 10px;
+/* Main Content */
+.card-main-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
 }
 
+/* Left Image */
+.content-left {
+  flex: 0 0 260px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Right Content */
+.content-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* consistent spacing */
+}
+
+/* Overview Text */
 .body-text {
   font-family: 'Poppins', sans-serif;
-  color: var(--accent-brown);
-  font-size: 0.95rem;
+  color: var(--dark-brown);
+  font-size: 1rem;
   line-height: 1.6;
-  margin-bottom: 20px;
 }
 
-/* =========================
-   Book Details
-========================= */
-
-.book-details-grid {
-  width: 100%;
-  margin-bottom: 40px;
-}
-
-.book-details-grid p {
+/* Even Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 30px; /* even spacing */
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
-  margin: 10px 0;
-  color: #666;
+  color: var(--dark-brown);
 }
 
-/* =========================
-   Cover Image
-========================= */
-
-.card-inner img {
-  max-width: 220px;
-  margin: 20px 0 30px;
-  border-radius: 6px;
-  box-shadow: 0 8px 20px rgba(93, 64, 55, 0.2);
+/* Footer */
+.card-footer {
+  margin-top: 35px;
+  text-align: center;
 }
 
-/* =========================
-   Back to List Button (FIXED)
-========================= */
-
+/* Button */
 .detail-btn {
-  position: relative;
-  z-index: 3;
-  pointer-events: auto;
-  cursor: pointer;
-
-  padding: 12px 30px;
-  background-color: var(--primary-brown);
-  color: var(--white);
-  border-radius: 4px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  padding: 12px 40px;
+  background: var(--primary-brown);
+  color: white;
   text-decoration: none;
-
+  font-family: 'Poppins';
+  font-weight: 600;
+  border-radius: 8px;
   transition: all 0.3s ease;
-  box-shadow: 0 6px 18px rgba(93, 64, 55, 0.25);
+  display: inline-block;
 }
 
 .detail-btn:hover {
-  background-color: var(--accent-brown);
+  background: var(--accent-brown);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(93, 64, 55, 0.35);
-}
-
-.detail-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25);
 }

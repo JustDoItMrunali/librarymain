@@ -1,27 +1,46 @@
-<link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
-    rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-<div class="card-grid">
-    @if(book$ | async; as book){
-    <div class="book-card">
-        <div class="card-inner">
-            <p class="category-badge">CATEGORY: <strong>{{book.category}}</strong></p>
-            <h3 class="book-title">TITLE: {{ book.title }}</h3>
-            <p class="body-text"><strong>Body: </strong> {{ book.body }}</p>
+<div class="page-container">
+  @if(book$ | async; as book) {
+    <div class="book-card-animated">
+      <div class="card-inner">
+        
+        <div class="card-header">
+          <p class="category-badge">{{book.category}}</p>
+          <h2 class="book-title">{{ book.title }}</h2>
+        </div>
 
-            <div class="book-details-grid">
-                <p><strong>Added By:</strong> {{book.addedBy}}</p>
-                <p><strong>Date:</strong> {{book.addedDate | date:'shortDate'}}</p>
-                <p><strong>Available:</strong> {{book.availableCopies}}</p>
-                <p><strong>Issued:</strong> {{book.issuedCopies}}</p>
-                <p><strong>Published Year:</strong> {{book.publishedYear}}</p>
+        <div class="card-main-content">
+          
+          <div class="content-left">
+            <div class="image-wrapper">
+              <img [src]="book.coverImage || 'assets/placeholder.png'" [alt]="book.title">
+            </div>
+          </div>
+
+          <div class="content-right">
+            <div class="description-section">
+              <p class="body-text"><strong>Overview:</strong> {{ book.body }}</p>
             </div>
 
-            <img src="{{book.coverImage}}" alt="">
+            <div class="details-grid">
+              <p><span>👤</span> <strong> Added By:</strong> {{book.addedBy}}</p>
+              <p><span>📅</span> <strong> Date:</strong> {{book.addedDate | date:'mediumDate'}}</p>
+              <p><span>✅</span> <strong> Available:</strong> {{book.availableCopies}}</p>
+              <p><span>🔄</span> <strong> Issued:</strong> {{book.issuedCopies}}</p>
+              <p><span>⏳</span> <strong> Published:</strong> {{book.publishedYear}}</p>
+            </div>
+          </div>
 
-<a class="detail-btn" [routerLink]="['/books']">Back to List</a>        
-</div>
+        </div>
+
+        <div class="card-footer">
+          <a class="detail-btn" routerLink="/books">Back to Collection</a>
+        </div>
+
+      </div>
     </div>
-    }
+  } @else {
+    <app-loading-spinner></app-loading-spinner>
+  }
 </div>

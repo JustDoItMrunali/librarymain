@@ -1,0 +1,41 @@
+<div class="admin-table-wrapper">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Book</th>
+        <th>Issue Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Fine</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (issue of (issues$ | async); track issue.id) {
+        <tr [ngClass]="issue.status">
+          <td class="user">{{ issue.user?.fullName }}</td>
+          <td class="book">{{ issue.book?.title }}</td>
+          <td>{{ issue.issueDate | date:'shortDate' }}</td>
+          <td>{{ issue.dueDate | date:'shortDate' }}</td>
+          <td>
+            <span class="status-badge" [class]="issue.status">
+              {{ issue.status | titlecase }}
+            </span>
+          </td>
+          <td class="fine">{{ issue.fineAmount | currency }}</td>
+          <td>
+            <!-- ✅ VIEW DETAILS FIX -->
+           
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Empty state -->
+  <p *ngIf="(issues$ | async)?.length === 0" class="empty-text">
+    No books have been issued yet.
+  </p>
+</div>

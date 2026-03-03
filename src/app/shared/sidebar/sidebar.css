@@ -1,0 +1,78 @@
+:host {
+  --wood-dark: #3e2723;
+  --wood-medium: #8d6e63;
+  --white: #ffffff;
+  --sidebar-bg: #fdfaf5; /* One shade lighter than the standard sepia */
+  --sidebar-width: 280px; /* Slightly wider for an attractive look */
+  --navbar-height: 70px;
+  --beige-light: #fdfaf5;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* .sidebar {
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--navbar-height));
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid #eaddca;
+  padding: 1.5rem 1rem;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+  z-index: 999;
+  transition: var(--transition-smooth);
+} */
+ .sidebar {
+  width: var(--sidebar-width);
+  /* Force it to stick to the top boundary of the .layout container */
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  bottom: 0; /* Stretches to the bottom of the screen */
+  background: var(--beige-bg);
+  border-right: 1px solid #eaddca;
+  margin: 0; /* Remove any accidental margins */
+  padding: 1.5rem 1rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Increased gap for a bigger, cleaner look */
+}
+
+.sidebar-nav a {
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  color: var(--wood-dark);
+  padding: 16px 20px; /* Bigger padding for larger targets */
+  border-radius: 12px;
+  font-size: 1rem; /* Slightly larger font */
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+transition: var(--transition-smooth);
+  will-change: transform, background-color;}
+
+/* Icon Container Styling */
+.sidebar-nav a span {
+  font-size: 1.4rem; /* Makes icons bigger and more attractive */
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effect: Dark Brown Background */
+.sidebar-nav a:hover {
+  background-color: var(--wood-dark); /* Dark brown background on hover */
+  color: var(--white);
+}
+
+/* .sidebar-nav a:hover span {
+transform: translateY(-2px);} */
+
+/* Active Link State */
+.sidebar-nav a.active {
+  background-color: var(--wood-dark);
+  color: var(--white);
+  font-weight: 600;
+}

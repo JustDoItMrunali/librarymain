@@ -72,4 +72,9 @@ updateProfile(data: any) {
     data
   );
 }
+
+// Add this inside your AuthService class
+getCurrentUserValue(): User | null {
+  return this.userSubject.value;
+}
 }

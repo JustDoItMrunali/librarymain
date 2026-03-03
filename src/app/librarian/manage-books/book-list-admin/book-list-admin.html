@@ -1,41 +1,106 @@
-<div class="admin-table-wrapper">
-  <table class="admin-table">
-    <thead>
-      <tr>
-        <th>User</th>
-        <th>Book</th>
-        <th>Issue Date</th>
-        <th>Due Date</th>
-        <th>Status</th>
-        <th>Fine</th>
-        <th>Action</th>
-      </tr>
-    </thead>
+<div class="admin-container">
+  <div class="header-section">
+    <div class="title-group">
+      <h2>Book Management</h2>
+      <p>Main administrative dashboard for library inventory</p>
+    </div>
+    
+    <button class="add-btn" (click)="onAdd()">
+      <span class="icon">➕</span> Add New Book
+    </button>
+  </div>
 
-    <tbody>
-      @for (issue of (issues$ | async); track issue.id) {
-        <tr [ngClass]="issue.status">
-          <td class="user">{{ issue.user?.fullName }}</td>
-          <td class="book">{{ issue.book?.title }}</td>
-          <td>{{ issue.issueDate | date:'shortDate' }}</td>
-          <td>{{ issue.dueDate | date:'shortDate' }}</td>
-          <td>
-            <span class="status-badge" [class]="issue.status">
-              {{ issue.status | titlecase }}
-            </span>
-          </td>
-          <td class="fine">{{ issue.fineAmount | currency }}</td>
-          <td>
-            <!-- ✅ VIEW DETAILS FIX -->
-           
-          </td>
+  <div class="table-wrapper">
+    <table class="classic-table">
+      <thead>
+        <tr>
+          <th>Cover</th>
+          <th>Book Title</th> 
+          <th>ISBN</th>       
+          <th>Category</th>
+          <th>Copies</th>
+          <th>Status</th>
+          <th>Actions</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (book of books$ | async; track book.id) {
+          <tr>
+            <td class="img-col">
+              <img [src]="book.coverImage || 'assets/placeholder-book.png'" alt="Cover">
+            </td>
+            <td><span class="book-title">{{ book.title }}</span></td>
+            <td><span class="book-isbn">{{ book.isbn }}</span></td>
+            <td><span class="category-tag">{{ book.category }}</span></td>
+            <td>
+              <div class="copies-info">
+                <strong>{{ book.availableCopies }}</strong> / {{ book.totalCopies }}
+              </div>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="book.availableCopies > 0 ? 'available' : 'unavailable'">
+                {{ book.availableCopies > 0 ? 'Available' : 'Issued' }}
+              </span>
+            </td>
+            <td class="actions-col">
+              <button class="action-btn edit" (click)="onEdit(book)" title="Edit">✏️</button>
+              <button class="action-btn delete" (click)="onDelete(book.id!)" title="Delete">🗑️</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 
-  <!-- Empty state -->
-  <p *ngIf="(issues$ | async)?.length === 0" class="empty-text">
-    No books have been issued yet.
-  </p>
+  @if (isModalOpen) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ isEditMode ? 'Update Book' : 'Add New Book' }}</h3>
+          <button class="close-x" (click)="closeModal()">×</button>
+        </div>
+        
+        <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>Title</label>
+                <input type="text" formControlName="title" placeholder="Enter book title">
+              </div>
+              <div class="form-group">
+                <label>ISBN</label>
+                <input type="text" formControlName="isbn" placeholder="ISBN-13">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <input type="text" formControlName="category" placeholder="e.g., Fiction">
+              </div>
+              <div class="form-group">
+                <label>Published Year</label>
+                <input type="number" formControlName="publishedYear">
+              </div>
+              <div class="form-group">
+                <label>Total Copies</label>
+                <input type="number" formControlName="totalCopies">
+              </div>
+              <div class="form-group full">
+                <label>Description</label>
+                <textarea formControlName="body" rows="3"></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Cover Image URL</label>
+                <input type="text" formControlName="coverImage">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="btn-save" [disabled]="bookForm.invalid">
+              {{ isEditMode ? 'Save Changes' : 'Create Book' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
 </div>

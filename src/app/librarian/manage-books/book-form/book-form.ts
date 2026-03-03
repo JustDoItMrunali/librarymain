@@ -51,7 +51,7 @@ export class BookForm {
               icon: "success"
             });
             this.bookService.refresh(); // Refresh the list
-            this.router.navigate(['/book-list']); // Optional: Redirect
+            this.router.navigate(['/librarian/view-issued']); // Optional: Redirect
           },
           error: (err) => {
             console.error("Server error:", err.error);

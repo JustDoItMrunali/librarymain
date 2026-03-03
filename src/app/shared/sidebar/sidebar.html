@@ -1,0 +1,37 @@
+<aside class="sidebar">
+  <nav class="sidebar-nav">
+    
+ <a routerLink="/books" routerLinkActive="active">
+      <span>🔎</span> View Books
+    </a>
+    @if (currentUser$ | async; as user) {
+      <a routerLink="/auth/profile" routerLinkActive="active">
+        <span>👤</span> View Profile
+      </a>
+      <ng-container *appRole="'librarian'">
+        <a routerLink="/librarian/admin-dashboard" routerLinkActive="active">
+          <span>🏛️</span> Dashboard
+        </a>
+        <a routerLink="/librarian/add-book" routerLinkActive="active">
+          <span>📜</span> Add Books
+        </a>
+        <a routerLink="/librarian/view-issued" routerLinkActive="active">
+          <span>🤝</span> View Issued
+        </a>
+        <a routerLink="/librarian/manage-books" routerLinkActive="active">
+          <span>📚</span> Manage Books
+        </a>
+        <a routerLink="/librarian/manage-users" routerLinkActive="active">
+          <span>🔑</span> Manage Users
+        </a>
+      </ng-container>
+
+      <ng-container *appRole="'user'">
+       <a routerLink="/view-issued" routerLinkActive="active"><span>📖</span> My Issued Books</a>
+
+      </ng-container>
+    }
+
+   
+  </nav>
+</aside>

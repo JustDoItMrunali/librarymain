@@ -1,9 +1,51 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+  rel="stylesheet"
+/>
+<header class="navbar">
+  <div class="animated-line"></div>
 
+  <div class="nav-left">
+    <a routerLink="/books" class="brand">
+      <span class="brand-icon">📚</span> 
+      Librarian Portal
+    </a>
+  </div>
 
-<nav class="navbar">
+ <div class="nav-right">
+
+  @if (currentUser$ | async; as user) {
+    <div class="user-info">
+      Welcome, <strong>{{ user.fullName }}</strong>
+    </div>
+    <button class="logout-btn" (click)="showLogoutConfirm = true">
+      Logout
+    </button>
+    @if (showLogoutConfirm) {
+      <app-confirm-dialog 
+        [message]="'Are you sure you want to logout, ' + user.fullName + '?'"
+        mode="confirm"
+        (confirmed)="onLogout()" 
+        (cancelled)="showLogoutConfirm = false">
+      </app-confirm-dialog>
+    }
+
+  } @else {
+
+    <button class="login-btn" routerLink="/auth/login">
+      Login
+    </button>
+
+  }
+
+</div>
+</header>
+<!-- <nav class="navbar">
     <div class="nav-container">
         <div class="nav-left">
-            <a routerLink="/books" class="brand">Librarian Portal</a>
+            <a routerLink="/books" class="brand">
+              <span class="icon">📚</span>
+              Librarian Portal</a>
         </div>
 
         <div class="nav-center">
@@ -35,7 +77,7 @@
             }
         </div>
     </div>
-</nav>
+</nav> -->
 
 <!-- <nav class="navbar">
   <div class="nav-container">

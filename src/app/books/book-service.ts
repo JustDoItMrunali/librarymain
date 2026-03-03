@@ -169,13 +169,11 @@ export class BookService {
     return this.http
       .get<string[]>(`${this.apiUrl}/books/categories/list`);
   }
-  createBook(bookData: any): Observable<any> {
-    return this.http.post('http://localhost:3001/api/books/create', bookData);
-  }
+  
     refresh() {
     this.loadBooks().subscribe({ error: () => this.booksSubject.next([]) });
   }
-  issueBook(bookId: number): Observable<any> {
+ issueBook(bookId: number): Observable<any> {
     return this.http.post(`${this.apiUrl}/issues`, { bookId });
   }
   private rootApiUrl = 'http://localhost:3001/api';
@@ -186,6 +184,20 @@ export class BookService {
 
   returnBookById(issueId: string): Observable<any> {
     return this.http.put(`${this.apiUrl}/issues/${issueId}/return`, {});
+  }
+
+
+  //Admin section
+  createBook(bookData: any): Observable<any> {
+    return this.http.post('http://localhost:3001/api/books/create', bookData);
+  }
+
+  updateBook(bookId:string|number, bookData:BookModel):Observable<BookModel>{
+    return this.http.put<BookModel>(`http://localhost:3001/api/books/${bookId}/update`,bookData)
+  }
+
+  deleteBook(bookId:string):Observable<BookModel>{
+    return this.http.delete<BookModel>(`http://localhost:3001/api/books/${bookId}/delete`)
   }
 
   renewBookById(issueId: string): Observable<any> {

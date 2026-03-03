@@ -7,16 +7,21 @@ import { IssueModel } from '../models/issue.model';
   providedIn: 'root'
 })
 export class IssueService {
+
   private baseUrl = 'http://localhost:3001/api/issues';
 
   constructor(private http: HttpClient) {}
 
-  // ADMIN & USER (Admin gets all issues with user + book info)
- getAllIssues(): Observable<IssueModel[]> {
-  return this.http.get<IssueModel[]>(this.baseUrl).pipe(
-    tap(data => console.log('ADMIN ISSUES API RESPONSE:', data))
-  );
-}
+  getAllIssues(): Observable<IssueModel[]> {
+    return this.http.get<IssueModel[]>(this.baseUrl).pipe(
+      tap(data => console.log('ALL ISSUES:', data))
+    );
+  }
+
+  getUserIssues(): Observable<IssueModel[]> {
+    return this.http.get<IssueModel[]>(this.baseUrl);
+  }
+
   borrowBook(bookId: number): Observable<any> {
     return this.http.post(this.baseUrl, { bookId });
   }

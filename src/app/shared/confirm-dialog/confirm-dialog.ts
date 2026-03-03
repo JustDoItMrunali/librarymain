@@ -1,13 +1,18 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-confirm-dialog',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './confirm-dialog.html',
-  styleUrl: './confirm-dialog.css',
+  styleUrl: './confirm-dialog.css'
 })
 export class ConfirmDialog {
-  @Input() message: string = 'Are you sure you want to proceed?';
+
+  @Input() message = '';
+  @Input() mode: 'confirm' | 'success' | 'error' | 'loading' = 'confirm';
+
   @Output() confirmed = new EventEmitter<void>();
   @Output() cancelled = new EventEmitter<void>();
 

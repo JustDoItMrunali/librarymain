@@ -4,11 +4,12 @@ import { AsyncPipe, DatePipe, CommonModule } from '@angular/common';
 import { Observable, switchMap } from 'rxjs';
 import { BookModel } from '../../models/book.model';
 import { BookService } from '../book-service';
+import { LoadingSpinner } from '../../shared/loading-spinner/loading-spinner';
 
 @Component({
   selector: 'app-book-detail',
   standalone: true,
-  imports: [CommonModule, DatePipe, RouterLink, AsyncPipe],
+  imports: [CommonModule, DatePipe, RouterLink, AsyncPipe,LoadingSpinner],
   templateUrl: './book-detail.html',
   styleUrl: './book-detail.css',
 })

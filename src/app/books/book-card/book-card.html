@@ -1,1 +1,67 @@
-<p>book-card works!</p>
+<!-- <div class="book-card">
+  <div class="card-inner">
+    <div class="image-wrapper">
+      <img [src]="book.coverImage || 'assets/book-placeholder.png'" [alt]="book.title" />
+    </div>
+
+    <span class="stock-badge" [class.out]="book.availableCopies === 0">
+      {{ book.availableCopies > 0 ? book.availableCopies + ' available' : 'Reserved' }}
+    </span>
+
+    <h3 class="book-title">{{ book.title }}</h3>
+    <p class="body-text">{{ book.body }}</p>
+
+    <div class="button-group">
+      <button class="issue-btn" [disabled]="book.availableCopies === 0" (click)="onIssue($event)">
+        {{ book.availableCopies > 0 ? 'Issue Book' : 'Out of Stock' }}
+      </button>
+      <button class="detail-btn" [routerLink]="['/books', book.id]">
+        View Details
+      </button>
+    </div>
+  </div>
+</div> -->
+<div class="book-card">
+  <div class="card-inner">
+    
+    <div class="image-wrapper">
+      <img 
+        [src]="book.coverImage || 'assets/book-placeholder.png'" 
+        [alt]="book.title" />
+    </div>
+
+    <span 
+      class="stock-badge" 
+      [class.out]="book.availableCopies === 0">
+
+      {{ book.availableCopies > 0 
+          ? book.availableCopies + ' available' 
+          : 'Reserved' }}
+    </span>
+
+    <h3 class="book-title">{{ book.title }}</h3>
+    <p class="body-text">{{ book.body }}</p>
+
+    <div class="button-group">
+
+      <button 
+        class="issue-btn" 
+        [disabled]="book.availableCopies === 0"
+        (click)="onIssue($event)">
+
+        {{ book.availableCopies > 0 
+            ? 'Issue Book' 
+            : 'Out of Stock' }}
+      </button>
+
+      <button 
+        class="detail-btn" 
+        [routerLink]="['/books', book.id]">
+
+        View Details
+      </button>
+
+    </div>
+
+  </div>
+</div>

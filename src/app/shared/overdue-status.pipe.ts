@@ -1,9 +1,16 @@
-import { Pipe, PipeTransform } from "@angular/core";
+// src/app/shared/overdue-status.pipe.ts
+import { Pipe, PipeTransform } from '@angular/core';
+import { IssueModel } from '../models/issue.model';
 
-@Pipe({ name: 'overdueStatus', standalone: true })
-
-export class OverdueStatus implements PipeTransform {
-    transform(item: any): string {
-        return new Date() > new Date(item.dueDate) ? 'Overdue' : item.status;
-    }
+@Pipe({
+  name: 'overdueStatus',
+  standalone: true,
+  pure: true
+})
+export class OverdueStatusPipe implements PipeTransform {
+  transform(item: IssueModel): string {
+    if (item.status === 'returned') return 'Returned';
+    if (item.status === 'overdue') return 'Overdue';
+    return 'Active';
+  }
 }

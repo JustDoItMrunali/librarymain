@@ -1,44 +1,32 @@
-// export interface FineItem {
-//     issueId: number;
-//     bookId: number;
-//     book: { title: string; author: string };
-//     dueDate: string;
-//     returnDate?: string;
-//     daysOverdue: number;
-//     fine: number;
-//     finePaid: boolean;
-//     status: string;
-// }
-
 export interface FineItem {
-  issueId: number;
-  bookTitle: string;
+  issueId:    number;
+  bookTitle:  string;
   fineAmount: number;
-  finePaid: boolean;
+  finePaid:   boolean;
 }
 
 export interface FinesResponse {
-  totalFines: number;
-  paidFines: number;
-  unpaidFines: number;
+  totalFines:        number;
+  paidFines:         number;
+  unpaidFines:       number;
   unpaidIssuesCount: number;
-  issuesWithFines: FineItem[];
+  issuesWithFines:   FineItem[];
 }
 
 export interface PayFineResponse {
-  message: string;
-  amountPaid: number;
+  message:        string;
+  amountPaid:     number;
   remainingFines: number;
 }
 
 export interface FinePreview {
-  issueId: number;
-  dueDate: string;
-  gracePeriodDays: number;
-  overdueDays: number;
-  finePerDay: number;
+  issueId:        number;
+  dueDate:        string;
+  gracePeriodDays:number;
+  overdueDays:    number;
+  finePerDay:     number;
   calculatedFine: number;
   maxFinePerBook: number;
-  isOverdue: boolean;
-  status: string;
+  isOverdue:      boolean;
+  status:         string;
 }

@@ -1,2 +1,66 @@
+<!-- <app-navbar></app-navbar>
+<router-outlet></router-outlet> -->
+
+<!-- <div class="app-layout">
+  <app-sidebar></app-sidebar>
+
+  <div class="main-wrapper">
+    <header class="navbar">
+      <div class="nav-right">
+        @if (currentUser$ | async; as user) {
+          <div class="user-info">
+            Welcome, <strong>{{ user.fullName }}</strong>
+          </div>
+          <a routerLink="/auth/profile" class="edit-profile-btn">Edit Profile</a>
+          <button class="logout-btn" (click)="onLogout()">Logout</button>
+        }
+      </div>
+    </header>
+
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div> -->
+
+<!-- <div class="app-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="main-wrapper">
+
+    <header class="navbar">
+      <div class="nav-right">
+        @if (currentUser$ | async; as user) {
+          <div class="user-info">
+            Welcome, <strong>{{ user?.fullName }}</strong>
+          </div>
+
+          <a routerLink="/auth/profile"
+             routerLinkActive="active"
+             class="edit-profile-btn">
+            Edit Profile
+          </a>
+
+          <button class="logout-btn" (click)="onLogout()">
+            Logout
+          </button>
+        }
+      </div>
+    </header>
+
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div> -->
+
 <app-navbar></app-navbar>
-<router-outlet></router-outlet>
+
+<div class="layout">
+  <app-sidebar></app-sidebar>
+  <div class="content-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</div>

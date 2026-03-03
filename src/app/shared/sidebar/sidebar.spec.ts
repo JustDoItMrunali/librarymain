@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BookForm } from './book-form';
+import { Sidebar } from './sidebar';
 
-describe('BookForm', () => {
-  let component: BookForm;
-  let fixture: ComponentFixture<BookForm>;
+describe('Sidebar', () => {
+  let component: Sidebar;
+  let fixture: ComponentFixture<Sidebar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookForm]
-    })
-    .compileComponents();
+      imports: [Sidebar],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(BookForm);
+    fixture = TestBed.createComponent(Sidebar);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
